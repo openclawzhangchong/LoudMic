@@ -1,0 +1,20 @@
+# build outputs
+build/
+out/
+*.idsig
+
+# signing keys (never commit)
+keystore/
+*.keystore
+*.jks
+
+# local config / IDE
+local.properties
+.idea/
+*.iml
+.gradle/
+captures/
+
+# OS
+.DS_Store
+Thumbs.db

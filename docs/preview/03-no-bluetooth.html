@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>03-no-bluetooth</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Microsoft YaHei","Segoe UI",Roboto,"Noto Sans SC",sans-serif;color:#F8FAFC;-webkit-font-smoothing:antialiased}
+.screenroot{position:relative;width:390px;height:844px;overflow:hidden;background:linear-gradient(180deg,#0B1220 0%,#0D1826 55%,#101F31 100%)}
+.statusbar{position:absolute;left:0;right:0;top:0;height:34px;display:flex;align-items:center;justify-content:space-between;padding:0 20px 0 26px}
+.statusbar .time{font-family:"Segoe UI",sans-serif;font-size:14px;font-weight:600;letter-spacing:.01em}
+.statusbar .icons{display:flex;align-items:center;gap:7px}
+.screen{padding:64px 22px 0}
+.title{font-size:28px;font-weight:600;line-height:38px;letter-spacing:.01em}
+.subtitle{margin-top:6px;font-size:14px;line-height:20px;color:#8CA3C0}
+.card{background:#14202F;border:1px solid #223449;border-radius:20px;padding:18px}
+.devrow{display:flex;align-items:center;gap:8px;height:16px}
+.dot{width:10px;height:10px;border-radius:50%;display:block;flex:none}
+.dot.on{background:#22D3A6}
+.dot.off{background:#F59E0B}
+.devlabel{font-size:12px;line-height:16px;letter-spacing:.08em;color:#8CA3C0}
+.devname{margin-top:10px;font-size:21px;font-weight:600;line-height:29px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.devhint{margin-top:5px;font-size:13px;line-height:20px;color:#8CA3C0}
+.meter{margin-top:16px;display:flex;gap:3px;height:52px}
+.meter i{flex:1;border-radius:4px;display:block}
+.row{display:flex;align-items:center;justify-content:space-between;height:21px}
+.gain-label{font-size:15px;color:#E2E8F0}
+.gain-val{font-size:15px;font-weight:600;color:#22D3A6}
+.seek{position:relative;height:30px;margin-top:8px}
+.seek .track{position:absolute;left:8px;right:8px;top:13px;height:4px;border-radius:2px;background:#243247}
+.seek .fill{position:absolute;left:8px;top:13px;height:4px;border-radius:2px;background:#22D3A6}
+.seek .thumb{position:absolute;top:7px;width:16px;height:16px;border-radius:50%;background:#22D3A6;box-shadow:0 1px 4px rgba(0,0,0,.45)}
+.caption{font-size:12px;line-height:17px;color:#8CA3C0}
+.switch-card{display:flex;align-items:center;justify-content:space-between}
+.sw-title{font-size:15px;line-height:20px;color:#E2E8F0}
+.sw-sub{margin-top:3px;font-size:12px;line-height:17px;color:#8CA3C0}
+.switch{position:relative;width:46px;height:26px;border-radius:13px;flex:none;margin-left:8px}
+.switch.on{background:rgba(34,211,166,.33)}
+.switch.off{background:#334155}
+.switch .knob{position:absolute;top:3px;width:20px;height:20px;border-radius:50%;background:#7C8DA6}
+.switch.on .knob{left:23px;background:#22D3A6}
+.switch.off .knob{left:3px}
+.switch.disabled{opacity:.45}
+.btn{margin-top:24px;height:68px;border-radius:24px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:600;letter-spacing:.05em;color:#FFFFFF}
+.btn.start{background:linear-gradient(90deg,#10B981,#0D9488);box-shadow:0 8px 22px rgba(13,148,136,.28)}
+.btn.stop{background:linear-gradient(90deg,#EF4444,#DC2626);box-shadow:0 8px 22px rgba(220,38,38,.26)}
+.status{margin-top:16px;text-align:center;font-size:14px;line-height:21px}
+.status.muted{color:#8CA3C0}
+.status.teal{color:#22D3A6}
+.status.err{color:#F87171}
+.tip{margin-top:12px;text-align:center;font-size:12px;line-height:22px;color:#6F86A3}
+.home{position:absolute;left:50%;bottom:9px;width:124px;height:4px;border-radius:2px;background:rgba(248,250,252,.38);transform:translateX(-50%)}
+html,body{width:390px;height:844px;overflow:hidden;background:#0B1220}
+</style></head><body><div class="screenroot"><div class="statusbar"><span class="time">12:04</span><span class="icons"><svg width="15" height="12" viewBox="0 0 15 12"><rect x="0" y="8" width="2.6" height="4" rx="1" fill="#F8FAFC"/><rect x="3.8" y="5.6" width="2.6" height="6.4" rx="1" fill="#F8FAFC"/><rect x="7.6" y="3" width="2.6" height="9" rx="1" fill="#F8FAFC"/><rect x="11.4" y="0.4" width="2.6" height="11.6" rx="1" fill="#F8FAFC"/></svg><svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="#F8FAFC" stroke-width="1.6" stroke-linecap="round"><path d="M1.6 4.1a9.2 9.2 0 0 1 12.8 0"/><path d="M4.1 6.7a5.8 5.8 0 0 1 7.8 0"/><circle cx="8" cy="10" r="1.15" fill="#F8FAFC" stroke="none"/></svg><svg width="25" height="12" viewBox="0 0 25 12"><rect x="0.7" y="0.7" width="20" height="10.6" rx="3" fill="none" stroke="#F8FAFC" stroke-opacity=".55" stroke-width="1.2"/><rect x="2.6" y="2.6" width="14" height="6.8" rx="1.6" fill="#F8FAFC"/><rect x="22.4" y="3.9" width="2" height="4.2" rx="1" fill="#F8FAFC" fill-opacity=".55"/></svg></span></div><div class="screen"><div class="title">随身麦克风</div><div class="subtitle">手机说话 · 蓝牙音箱放音</div><div class="card" style="margin-top:24px"><div class="devrow"><span class="dot off"></span><span class="devlabel">输出设备</span></div><div class="devname">未发现蓝牙音箱</div><div class="devhint">请先在系统设置中连接蓝牙音箱；未连接时将从手机扬声器输出</div><div class="meter"><i style="background:#1C2A3E"></i><i style="background:#1C2A3E"></i><i style="background:#1C2A3E"></i><i style="background:#1C2A3E"></i><i style="background:#1C2A3E"></i><i style="background:#1C2A3E"></i><i style="background:#1C2A3E"></i><i style="background:#1C2A3E"></i><i style="background:#1C2A3E"></i><i style="background:#1C2A3E"></i><i style="background:#1C2A3E"></i><i style="background:#1C2A3E"></i><i style="background:#1C2A3E"></i><i style="background:#1C2A3E"></i><i style="background:#1C2A3E"></i><i style="background:#1C2A3E"></i><i style="background:#1C2A3E"></i><i style="background:#1C2A3E"></i><i style="background:#1C2A3E"></i><i style="background:#1C2A3E"></i><i style="background:#1C2A3E"></i><i style="background:#1C2A3E"></i><i style="background:#1C2A3E"></i><i style="background:#1C2A3E"></i><i style="background:#1C2A3E"></i><i style="background:#1C2A3E"></i><i style="background:#1C2A3E"></i><i style="background:#1C2A3E"></i><i style="background:#1C2A3E"></i><i style="background:#1C2A3E"></i><i style="background:#1C2A3E"></i><i style="background:#1C2A3E"></i></div></div><div class="card" style="margin-top:14px"><div class="row"><span class="gain-label">麦克风增益</span><span class="gain-val">1.0×</span></div><div class="seek"><span class="track"></span><span class="fill" style="width:0.0px"></span><span class="thumb" style="left:0.0px"></span></div><div class="caption">放大说话音量，过高会失真</div></div><div class="card switch-card" style="margin-top:14px"><div><div class="sw-title">优先使用蓝牙音箱</div><div class="sw-sub">关闭后强制用手机扬声器输出</div></div><div class="switch on"><span class="knob"></span></div></div><div class="btn start">开始扩音</div><div class="status muted">未开始</div><div class="tip">小提示<br>蓝牙音箱走媒体传输，声音会有约 0.2～0.5 秒延迟。<br>把手机靠近嘴边、音箱朝向听众，可减少回声和啸叫。</div></div><div class="home"></div></div></body></html>
